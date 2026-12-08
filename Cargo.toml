@@ -8,3 +8,7 @@ description = "SigmaOS glx-vendor-libraries component - backend dispatch"
 [lib]
 name = "glx_vendor_libraries"
 path = "src/lib.rs"
+
+[[bin]]
+name = "SigmaOS-glx-vendor-libraries"
+path = "src/main.rs"

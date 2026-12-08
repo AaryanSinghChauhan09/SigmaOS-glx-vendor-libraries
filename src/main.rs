@@ -1,62 +1,23 @@
-//! glx-vendor-libraries — multicall CLI over system backend(s).
-use std::env;
-use std::ffi::OsString;
-use std::process::ExitCode;
+use glx_vendor_libraries::*;
 
-const B0: &[&str] = &["glxinfo"];
-const B1: &[&str] = &["glxgears"];
-const B2: &[&str] = &["glxinfo", "glxgears"];
-const MAP: &[(&str, &[&str])] = &[("info", B0), ("gears", B1), ("*", B2)];
-
-fn try_run(backends: &[&str], args: &[OsString]) -> ExitCode {
-    for b in backends {
-        match glx_vendor_libraries::run_backend(b, args) {
-            Ok(Some(st)) => return ExitCode::from(if st.success() { 0 } else { 1 }),
-            Ok(None) => continue,
-            Err(e) => {
-                eprintln!("glx-vendor-libraries: {e}");
-                return ExitCode::FAILURE;
-            }
-        }
-    }
-    eprintln!(
-        "glx-vendor-libraries: no backend found (tried: {})",
-        backends.join(", ")
+fn main() {
+    let vendors = scan_all();
+    println!(
+        "glvnd vendors: {} (egl={}, glx={})",
+        vendors.len(),
+        count_by_kind(&vendors, VendorKind::Egl),
+        count_by_kind(&vendors, VendorKind::Glx)
     );
-    ExitCode::FAILURE
-}
-
-fn main() -> ExitCode {
-    let argv0 = env::args().next().unwrap_or_default();
-    let base = std::path::Path::new(&argv0)
-        .file_name()
-        .and_then(|s| s.to_str())
-        .unwrap_or("")
-        .to_string();
-    let mut args: Vec<OsString> = env::args_os().skip(1).collect();
-    if MAP.iter().any(|(c, _)| *c == base) {
-        let backends: &[&str] = MAP
-            .iter()
-            .find(|(c, _)| *c == base)
-            .map(|(_, b)| *b)
-            .unwrap_or(&[]);
-        return try_run(backends, &args);
+    for v in &vendors {
+        println!(
+            "  {:?} {} -> {:?} resolves={}",
+            v.kind,
+            v.file,
+            v.library,
+            v.library.as_deref().map(lib_resolves).unwrap_or(false)
+        );
     }
-    if !args.is_empty() {
-        let first = args[0].to_string_lossy().to_string();
-        if let Some((_, backends)) = MAP.iter().find(|(c, _)| *c == first) {
-            args.remove(0);
-            return try_run(backends, &args);
-        }
+    for f in findings(&vendors) {
+        println!("finding: {f}");
     }
-    let backends: &[&str] = MAP
-        .iter()
-        .find(|(c, _)| *c == "*")
-        .map(|(_, b)| *b)
-        .unwrap_or(&[]);
-    if backends.is_empty() {
-        eprintln!("usage: glx-vendor-libraries <command> [args]");
-        return ExitCode::from(2);
-    }
-    try_run(backends, &args)
 }
