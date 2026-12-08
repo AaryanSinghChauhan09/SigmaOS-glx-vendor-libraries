@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 use glx_vendor_libraries::*;
 
 fn main() {

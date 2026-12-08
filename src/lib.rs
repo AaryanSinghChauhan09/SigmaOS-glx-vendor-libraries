@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-glx-vendor-libraries — GLVND vendor/ICD inventory.
 //!
 //! Parses glvnd JSON manifests (egl_vendor.d, glx_vendor.d)
