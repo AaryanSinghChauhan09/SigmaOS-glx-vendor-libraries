@@ -1,6 +1,6 @@
 ---
 name: sigmaos-glx-vendor-libraries-maintenance
-description: Maintain SigmaOS-glx-vendor-libraries (system): GLX Vendor Libraries
+description: "Maintain SigmaOS-glx-vendor-libraries (system): GLX Vendor Libraries"
 ---
 
 # SigmaOS-glx-vendor-libraries Maintenance & Parity Skill
