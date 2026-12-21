@@ -7,7 +7,7 @@ description = "GLX Vendor Libraries"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["SigmaOS-glx-vendor-libraries", "sigmaos-glx-vendor-libraries"]
 depends_on = []
 
 [maturity]
