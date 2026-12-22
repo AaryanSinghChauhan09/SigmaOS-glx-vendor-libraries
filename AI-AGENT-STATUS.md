@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `SigmaOS-glx-vendor-libraries`, `sigmaos-glx-vendor-libraries`
+- **Provides:** SigmaOS-glx-vendor-libraries, sigmaos-glx-vendor-libraries
 - **Depends on:** —
 
 ## What's next
