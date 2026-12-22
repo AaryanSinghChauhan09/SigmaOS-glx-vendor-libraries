@@ -4,7 +4,7 @@ GLX Vendor Libraries
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `SigmaOS-glx-vendor-libraries`, `sigmaos-glx-vendor-libraries`
 - **Maturity:** Implemented
 - **Language:** rust
 
