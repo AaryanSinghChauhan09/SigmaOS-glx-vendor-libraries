@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** GLX Vendor Libraries
+- **Description:** GLVND vendor/ICD inventory.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-glx-vendor-libraries` · Version `0.1.0` · Kind `graphics` · Category `Graphics`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

@@ -3,7 +3,7 @@ name = "SigmaOS-glx-vendor-libraries"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "GLX Vendor Libraries"
+description = "GLVND vendor/ICD inventory."
 upstream = []
 
 [contract]

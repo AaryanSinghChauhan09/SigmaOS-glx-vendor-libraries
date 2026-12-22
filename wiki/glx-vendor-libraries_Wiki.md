@@ -1,6 +1,6 @@
 # SigmaOS-glx-vendor-libraries Component Wiki
 
-GLX Vendor Libraries
+GLVND vendor/ICD inventory.
 
 ## Component contract
 

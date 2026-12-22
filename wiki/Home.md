@@ -1,10 +1,10 @@
 # SigmaOS-glx-vendor-libraries
 
-GLX Vendor Libraries
+GLVND vendor/ICD inventory.
 
 ## Overview
 
-`SigmaOS-glx-vendor-libraries` — GLX Vendor Libraries. It follows the fleet-wide
+`SigmaOS-glx-vendor-libraries` — GLVND vendor/ICD inventory.. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

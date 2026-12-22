@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-glx-vendor-libraries
-- **Description:** GLX Vendor Libraries
+- **Description:** GLVND vendor/ICD inventory.
 - **Implementation:** Rust — 3 source file(s), ~194 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3

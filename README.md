@@ -1,6 +1,6 @@
 # SigmaOS-glx-vendor-libraries
 
-- **Description:** GLX Vendor Libraries
+- **Description:** GLVND vendor/ICD inventory.
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~184 non-empty LOC
 - **Tests:** `tests/` present
