@@ -4,7 +4,7 @@
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~184 non-empty LOC
 - **Tests:** `tests/` present
-- **Provides:** `component`
+- **Provides:** `SigmaOS-glx-vendor-libraries`, `sigmaos-glx-vendor-libraries`
 
 ## Next milestone
 
